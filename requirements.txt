@@ -1,0 +1,3 @@
+# Public technical preview: Python 3.10+ standard library only.
+# No Edge TTS, online speech SDK, voice model or API credential is required.
+# Future speech adapters need a separate license/service review before installation.
