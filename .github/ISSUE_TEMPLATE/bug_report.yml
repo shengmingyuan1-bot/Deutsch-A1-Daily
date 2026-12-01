@@ -1,0 +1,20 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem without personal data.
+body:
+  - type: checkboxes
+    attributes:
+      label: Privacy check / 隐私检查
+      options:
+        - label: I removed credentials, private paths/IPs, databases, drafts and personal screenshots.
+          required: true
+  - type: input
+    attributes:
+      label: App version and Python version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps and expected/actual result
+      description: Use fictional data. Do not paste raw private logs.
+    validations:
+      required: true
