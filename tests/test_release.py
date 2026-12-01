@@ -117,5 +117,25 @@ class AuditTests(unittest.TestCase):
         embedded='data:'+'audio/mpeg;base64,'+'SUQz'
         self.assertTrue(any(f['kind']=='embedded-audio' for f in audit.inspect_bytes(embedded.encode(),'old.html')))
 
+    @unittest.skipUnless(shutil.which('git'),'Git is needed to inspect commit identities')
+    def test_exact_github_web_no_reply_is_allowed_and_other_mail_is_flagged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            env=dict(os.environ,GIT_AUTHOR_NAME='Release Test',
+                GIT_AUTHOR_EMAIL='1+fixture@users.noreply.github.com',
+                GIT_COMMITTER_NAME='GitHub',GIT_COMMITTER_EMAIL='noreply@github.com')
+            def git(*args):
+                return subprocess.run(['git','-C',folder,*args],env=env,check=True,capture_output=True)
+            git('init')
+            (root/'public.txt').write_text('Public fixture',encoding='utf-8')
+            git('add','public.txt');git('commit','-m','anonymous web fixture')
+            self.assertEqual(audit.audit(root)['status'],'PASS')
+            for index,email in enumerate(('fixture@example.org','fixture-person@github.com'),1):
+                env['GIT_COMMITTER_EMAIL']=email
+                (root/'public.txt').write_text('Public fixture '+str(index),encoding='utf-8')
+                git('add','public.txt');git('commit','-m','identity review fixture')
+                findings=audit.audit(root)['findings']
+                self.assertEqual(sum(f['kind']=='author-email-needs-review' for f in findings),index)
+
 
 if __name__=='__main__':unittest.main()

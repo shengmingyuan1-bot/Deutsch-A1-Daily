@@ -126,7 +126,7 @@ def audit(root):
                 findings.append({'location':'commit:'+commit[:12]+'/'+raw.decode('utf-8'),'kind':'private-path-in-history','line':0})
         identity=git(root,'show','-s','--format=%ae%n%ce',commit).stdout.decode(errors='replace').splitlines()
         for email in set(identity):
-            if email and not email.endswith(('@users.noreply.github.com','@example.invalid','@example.test')):
+            if email and email != 'noreply@github.com' and not email.endswith(('@users.noreply.github.com','@example.invalid','@example.test')):
                 findings.append({'location':'commit:'+commit[:12],'kind':'author-email-needs-review','line':0})
     # Do not print configured remote URLs: they may themselves contain credentials.
     remotes=git(root,'remote','-v').stdout.decode(errors='replace')

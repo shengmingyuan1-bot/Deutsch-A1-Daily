@@ -13,3 +13,4 @@ No code/content reuse license has been granted. This is not a complete A1 course
 - Restricted the listener to loopback; removed LAN/public binding and address discovery.
 - Blocked cross-site requests and framing.
 - Validated imported review navigation before inserting inline handlers.
+- Recognized GitHub's exact web no-reply committer address in privacy audits, with regression coverage that continues to flag other addresses.
